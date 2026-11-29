@@ -87,7 +87,7 @@ Le tableau liste toutes les chaînes du module :
 * **Existant** : les traductions de la même chaîne déjà présentes dans d'autres modules. La première icône copie une traduction dans le champ, la seconde déplie la liste ;
 * **File** : le fichier du module et la ligne où se trouve la chaîne.
 
-Une ligne qui commence par **+** est la forme plurielle de la chaîne qui la précède.
+Les lignes qui commencent par **+** sont les formes plurielles de la chaîne qui les précède : une seule en français, plusieurs dans certaines langues (deux en russe, par exemple).
 
 Une ligne grisée est déjà traduite dans Dotclear : elle ne peut pas être modifiée tant que le réglage « Traduire uniquement les chaines inconnues » est actif.
 

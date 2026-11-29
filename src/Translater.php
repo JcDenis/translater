@@ -179,8 +179,10 @@ class Translater extends Settings
     public static function poString(string $string, bool $reverse = false): string
     {
         if ($reverse) {
-            $smap = ['"', "\n", "\t", "\r"];
-            $rmap = ['\\"', '\\n"' . "\n" . '"', '\\t', '\\r'];
+            // Dotclear po parser does not read "\r": keep only "\n" line breaks
+            $string = self::cleanLineBreaks($string);
+            $smap   = ['"', "\n", "\t"];
+            $rmap   = ['\\"', '\\n"' . "\n" . '"', '\\t'];
 
             return trim((string) str_replace($smap, $rmap, $string));
         }
@@ -188,6 +190,21 @@ class Translater extends Settings
         $rmap = ['', "\n", "\r", "\t", '"'];
 
         return trim((string) preg_replace($smap, $rmap, $string));
+    }
+
+    /**
+     * Convert Windows and old Mac line breaks to "\n".
+     *
+     * Browsers send line breaks of form fields as "\r\n",
+     * while strings read from source code use "\n".
+     *
+     * @param   string  $string     The string to clean
+     *
+     * @return  string  The cleaned string
+     */
+    public static function cleanLineBreaks(string $string): string
+    {
+        return str_replace(["\r\n", "\r"], "\n", $string);
     }
 
     /**

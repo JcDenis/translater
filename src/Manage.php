@@ -142,10 +142,11 @@ class Manage
                     }
                     $msgstr = is_array($entry['msgstr'] ?? null) ? $entry['msgstr'] : [$entry['msgstr'] ?? ''];
 
+                    // Browsers send line breaks as "\r\n": restore the msgid as read from source code
                     $entries[] = [
-                        'msgid'        => $entry['msgid'],
-                        'msgid_plural' => is_string($entry['msgid_plural'] ?? null) ? $entry['msgid_plural'] : '',
-                        'msgstr'       => array_values(array_map(fn ($v): string => is_string($v) ? $v : '', $msgstr)),
+                        'msgid'        => Translater::cleanLineBreaks($entry['msgid']),
+                        'msgid_plural' => is_string($entry['msgid_plural'] ?? null) ? Translater::cleanLineBreaks($entry['msgid_plural']) : '',
+                        'msgstr'       => array_values(array_map(fn ($v): string => is_string($v) ? Translater::cleanLineBreaks($v) : '', $msgstr)),
                         'group'        => $multigroup !== '' && isset($entry['check']) ? $multigroup : (is_string($entry['group'] ?? null) ? $entry['group'] : 'main'),
                     ];
                 }
@@ -529,7 +530,7 @@ class Manage
                     $in_dc ? ' offline' : ' translaterline',
                     (new Checkbox(['entries[' . $i . '][check]']))->value(1)->render(),
                     (new Select(['entries[' . $i . '][group]']))->default($rs['group'])->items(My::l10nGroupsCombo())->disabled($in_dc)->render(),
-                    Html::escapeHTML($msgid),
+                    nl2br(Html::escapeHTML($msgid)),
                     (new Hidden(['entries[' . $i . '][msgid]'], Html::escapeHTML($msgid)))->render() .
                     (new Input(['entries[' . $i . '][msgstr][0]']))->size(48)->maxlength(255)->value(Html::escapeHTML($rs['msgstr'][0]))->disabled($in_dc)->render(),
                     implode('', $t_msgstr),

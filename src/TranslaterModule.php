@@ -841,7 +841,7 @@ class TranslaterModule
         '"Language-Team: \n"' . "\n" .
         '"MIME-Version: 1.0\n"' . "\n" .
         '"Content-Transfer-Encoding: 8bit\n"' . "\n" .
-        '"Plural-Forms: nplurals=2; plural=(n > 1);\n"' . "\n\n";
+        '"Plural-Forms: ' . $this->getPluralForms($lang) . '\n"' . "\n\n";
 
         $comments = [];
         if ($this->translater->parse_comment) {
@@ -887,6 +887,18 @@ class TranslaterModule
                 $file
             ));
         }
+    }
+
+    /**
+     * Get the Plural-Forms header of a lang.
+     *
+     * @param   TranslaterLang  $lang   The lang
+     *
+     * @return  string  The header value
+     */
+    private function getPluralForms(TranslaterLang $lang): string
+    {
+        return 'nplurals=' . $lang->nplurals . '; plural=(' . ($lang->plural_expression !== '' ? $lang->plural_expression : 'n != 1') . ');';
     }
 
     /**

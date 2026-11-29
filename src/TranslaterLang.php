@@ -32,11 +32,25 @@ class TranslaterLang
     public readonly string $name;
 
     /**
-     * Lang plural forms.
+     * Lang plural forms after the singular one (1, 2…).
      *
      * @var     array<int, string>  $plural
      */
     public readonly array $plural;
+
+    /**
+     * Lang number of forms (singular and plurals).
+     *
+     * @var     int     $nplurals
+     */
+    public readonly int $nplurals;
+
+    /**
+     * Lang plural expression, empty if unknown.
+     *
+     * @var     string  $plural_expression
+     */
+    public readonly string $plural_expression;
 
     /**
      * Constructor.
@@ -48,8 +62,16 @@ class TranslaterLang
         private TranslaterModule $module,
         public readonly string $code
     ) {
-        $this->name   = L10n::getLanguageName($code);
-        $this->plural = explode(':', L10n::getLanguagePluralExpression($code));
+        $this->name = L10n::getLanguageName($code);
+
+        // Core expressions are nested "condition ? form : …", one form more than the "?" (ex: 3 forms in Russian)
+        $expression = trim(L10n::getLanguagePluralExpression($code));
+        while (str_ends_with($expression, ')') && substr_count($expression, ')') > substr_count($expression, '(')) {
+            $expression = trim(substr($expression, 0, -1));
+        }
+        $this->plural_expression = $expression;
+        $this->nplurals          = str_contains($expression, '?') ? substr_count($expression, '?') + 1 : 2;
+        $this->plural            = array_map(strval(...), range(1, $this->nplurals - 1));
     }
 
     /**

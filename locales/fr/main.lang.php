@@ -90,7 +90,6 @@ L10n::$locales['cache folder of Dotclear'] = 'le dossier cache de Dotclear';
 L10n::$locales['locales folder of translater'] = 'le dossier locales de Traducteur';
 L10n::$locales['Failed to find module %s'] = 'Impossible de trouver le module %s';
 L10n::$locales['Failed find language %s'] = 'Impossible de trouver la langue %s';
-L10n::$locales['Limit of %s backups for module %s exceed'] = 'La limite de %s sauvegardes pour le module %s est atteinte';
 L10n::$locales['Failed to find backups folder for module %s'] = 'Impossible de trouver le dossier de sauvegarde pour le module %s';
 L10n::$locales['Failed to find language %s'] = 'Impossible de trouver la langue %s';
 L10n::$locales['Failed to find file %s'] = 'Impossible de trouver le fichier %s';

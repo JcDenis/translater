@@ -251,45 +251,6 @@ class Translater extends Settings
     }
 
     /**
-     * Check limit number of backup for a module.
-     *
-     * @param   string  $id     The module id
-     * @param   string  $root   The backups root
-     * @param   int     $limit  The backups limit
-     * @param   bool    $throw  Silently failed
-     *
-     * @return  bool    True if limit is riched
-     */
-    public static function isBackupLimit(string $id, string $root, int $limit = 10, bool $throw = false): bool
-    {
-        if (!$limit) {
-            return false;
-        }
-
-        $count = 0;
-        foreach (self::scandir($root) as $file) {
-            if (!is_dir($root . '/' . $file)
-                && preg_match('/^(l10n-' . $id . '(.*?).bck.zip)$/', $root)
-            ) {
-                $count++;
-            }
-        }
-
-        # Limite exceed
-        if ($count >= $limit) {
-            if ($throw) {
-                throw new Exception(
-                    sprintf(__('Limit of %s backups for module %s exceed'), $limit, $id)
-                );
-            }
-
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
      * Extract messages from a php contents.
      *
      * support plurals

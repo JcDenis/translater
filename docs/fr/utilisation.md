@@ -118,7 +118,7 @@ Cochez des sauvegardes puis choisissez :
 * **Restaurer des sauvegardes** : remet les langues telles qu'elles étaient. Si plusieurs sauvegardes de la même langue sont restaurées en une fois, la plus ancienne est restaurée en premier ;
 * **Effacer des sauvegardes**.
 
-Pour sauvegarder automatiquement à chaque enregistrement, activez le réglage « Faire une sauvegarde quand des changements sont effectués ». Le nombre de sauvegardes par module est limité (20 par défaut) et les anciennes ne sont pas effacées toutes seules : il faut les supprimer ici.
+Pour sauvegarder automatiquement à chaque enregistrement, activez le réglage « Faire une sauvegarde quand des changements sont effectués ». Le nombre de sauvegardes par module est limité (20 par défaut) : quand la limite est atteinte, les plus anciennes sont effacées pour faire place à la nouvelle.
 
 ## Exporter et importer
 

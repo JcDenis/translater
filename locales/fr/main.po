@@ -327,10 +327,6 @@ msgstr "Impossible de trouver le module %s"
 msgid "Failed find language %s"
 msgstr "Impossible de trouver la langue %s"
 
-#: src/Translater.php:243
-msgid "Limit of %s backups for module %s exceed"
-msgstr "La limite de %s sauvegardes pour le module %s est atteinte"
-
 #: src/TranslaterModule.php:177
 msgid "Failed to find backups folder for module %s"
 msgstr "Impossible de trouver le dossier de sauvegarde pour le module %s"

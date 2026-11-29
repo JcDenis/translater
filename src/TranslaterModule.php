@@ -274,7 +274,7 @@ class TranslaterModule
         }
 
         if (!empty($res)) {
-            Translater::isBackupLimit($this->id, $backup, $this->translater->backup_limit, true);
+            $this->rotateBackups($this->translater->backup_limit);
 
             @set_time_limit(300);
             $fp = fopen($backup . '/l10n-' . $this->id . '-' . $lang . '-' . time() . '.bck.zip', 'wb');
@@ -294,6 +294,31 @@ class TranslaterModule
         }
 
         return false;
+    }
+
+    /**
+     * Delete the oldest backups of the module, to keep room for a new one.
+     *
+     * @param   int     $limit  The backups limit per module, 0 for no limit
+     */
+    private function rotateBackups(int $limit): void
+    {
+        if ($limit < 1) {
+            return;
+        }
+
+        $files = [];
+        foreach ($this->getBackups() as $backups) {
+            foreach ($backups as $file => $info) {
+                $files[$file] = $info['time'];
+            }
+        }
+        asort($files);
+
+        while (count($files) >= $limit) {
+            $this->deleteBackup((string) array_key_first($files));
+            array_shift($files);
+        }
     }
 
     /**

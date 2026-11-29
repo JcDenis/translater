@@ -34,7 +34,7 @@ Required Dotclear and PHP versions: see `_define.php`.
 
 ## Pitfalls
 
-* None recorded yet: add here the traps met while working on the module.
+* Browsers send line breaks of form fields as `\r\n`, strings read from source code have `\n`, and the core po parser (`L10n::cleanPoString()`) turns a written `\r` into `r`: clean posted strings with `Translater::cleanLineBreaks()` and never write `\r` in a `.po` file (issue #1).
 
 ## Testing
 

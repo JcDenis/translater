@@ -204,8 +204,6 @@ class Manage
 
         if (empty($current->module) && $current->type != '') {
             // modules list
-            echo '<form id="theme-form" method="post" action="' . My::manageUrl(['type' => 'plugin']) . '">';
-
             $res     = '';
             $modules = $current->translater->getModules($current->type);
             uasort($modules, fn ($a, $b) => strtolower($a->name) <=> strtolower($b->name));
@@ -228,9 +226,6 @@ class Manage
                 }
                 $codes = $module->getLangs();
                 foreach ($codes as $code_id => $code_name) {
-                    if (!is_string($code_name)) { // @phpstan-ignore-line
-                        continue;
-                    }
                     if ($module->root_writable) {
                         $codes[$code_id] = sprintf(
                             '<a class="wait maximal nowrap" title="%s" href="%s">%s (%s)</a>',
@@ -264,9 +259,8 @@ class Manage
                 $res .
                 '</table></div>';
             } else {
-                echo '<tr><td colspan="6">' . __('There is no editable modules') . '</td></tr>';
+                echo '<p class="info">' . __('There is no editable modules') . '</p>';
             }
-            echo '</form>';
 
             Page::helpBlock(My::id() . '-type');
         } elseif (!empty($current->module) && empty($current->lang)) {
@@ -275,11 +269,11 @@ class Manage
             $unused_codes = $current->module->getUnusedLangs();
 
             // module summary
-            echo '<h3>' . sprintf(__('Module %s %s by %s'), $current->module->name, $current->module->version, $current->module->author) . '</h3>
+            echo '<h3>' . Html::escapeHTML(sprintf(__('Module %s %s by %s'), $current->module->name, $current->module->version, $current->module->author)) . '</h3>
             <ul class="nice col">
-            <li><strong>' . __('Root') . '</strong> ' . $current->module->root . '</li>
-            <li><strong>' . __('Locales') . '</strong> ' . $current->module->locales . '</li>
-            <li><strong>' . __('Backups') . '</strong> ' . $current->module->getBackupRoot() . '</li>
+            <li><strong>' . __('Root') . '</strong> ' . Html::escapeHTML($current->module->root) . '</li>
+            <li><strong>' . __('Locales') . '</strong> ' . Html::escapeHTML($current->module->locales) . '</li>
+            <li><strong>' . __('Backups') . '</strong> ' . Html::escapeHTML((string) $current->module->getBackupRoot()) . '</li>
             </ul>
             <p>&nbsp;</p>';
 
@@ -304,7 +298,7 @@ class Manage
                     '<td class="nowrap">' .
                     '<a href="' .
                         My::manageUrl(['type' => $current->module->type, 'module' => $current->module->id, 'lang' => $code_id])
-                         . '" title="' . sprintf(__('Edit %s language'), Html::escapeHTML($code_name)) . '">' . $code_name . '</a>' .
+                         . '" title="' . sprintf(__('Edit %s language'), Html::escapeHTML($code_name)) . '">' . Html::escapeHTML($code_name) . '</a>' .
                     '</td>' .
                     '<td class="nowrap maximal"> ' . $code_id . '</td>';
 
@@ -514,11 +508,11 @@ class Manage
 
                 if (!empty($rs['files'][0])) {
                     if (count($rs['files']) == 1) {
-                        $t_files[] = implode(':', $rs['files'][0]);
+                        $t_files[] = Html::escapeHTML(implode(':', $rs['files'][0]));
                     } else {
                         $res = [];
                         foreach ($rs['files'] as $location) {
-                            $res[] = sprintf($table_li, implode(' : ', $location));
+                            $res[] = sprintf($table_li, Html::escapeHTML(implode(' : ', $location)));
                         }
                         $t_files[] = sprintf($table_ul, sprintf(__('%s occurrences'), count($rs['files'])), implode('', $res));
                         ;

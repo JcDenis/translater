@@ -330,7 +330,7 @@ class TranslaterModule
      */
     public function restoreBackup(string $file): bool
     {
-        $backup = self::getBackupRoot(true);
+        $backup = $this->getBackupRoot(true);
 
         if (!file_exists($backup . '/' . $file)) {
             throw new Exception(sprintf(
@@ -345,7 +345,6 @@ class TranslaterModule
         foreach ($zip_files as $zip_file) {
             $f = $this->parseZipFilename($zip_file, true);
             $zip->unzip($zip_file, implode(DIRECTORY_SEPARATOR, [$this->locales, $f['lang'], $f['group'] . $f['ext']]));
-            $done = true;
         }
         $zip->close();
         unset($zip);

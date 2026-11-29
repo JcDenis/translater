@@ -35,7 +35,7 @@ Required Dotclear and PHP versions: see `_define.php`.
 ## Pitfalls
 
 * Browsers send line breaks of form fields as `\r\n`, strings read from source code have `\n`, and the core po parser (`L10n::cleanPoString()`) turns a written `\r` into `r`: clean posted strings with `Translater::cleanLineBreaks()` and never write `\r` in a `.po` file (issue #1).
-* A msgid must be the exact key Dotclear looks for: PHP strings unescaped as PHP does (`Translater::unquotePhpString()`), template strings with spaces and line breaks reduced to one space like `Tpl::l10n()`. The core po parser cannot read a literal backslash followed by `n`.
+* A msgid must be the exact key Dotclear looks for: PHP strings unescaped as PHP does (`Translater::unquotePhpString()`), template strings with spaces and line breaks reduced to one space like `Tpl::l10n()`. The core po parser (up to 2.41-dev) reads a literal backslash followed by `n` as a line break: fix proposed to the core in one pass unescaping.
 
 ## Testing
 

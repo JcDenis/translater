@@ -1,3 +1,12 @@
+translater 2026.11.29
+===========================================================
+* [fix] Keep strings written on several lines as one translated string (#1)
+* [fix] Read strings with escaped quotes, escape sequences or template line breaks as Dotclear does
+* [fix] Delete the oldest backups when the backups limit is reached, the limit was never applied
+* [fix] Do not cut translations longer than 255 characters
+* [fix] Use the plural rules of the language in .po files and in the edition page
+* [fix] Escape module names and paths in admin pages, message when no module can be translated
+
 translater 2026.11.14
 ===========================================================
 * [fix] Redirect after actions

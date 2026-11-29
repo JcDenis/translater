@@ -165,7 +165,26 @@ class Translater extends Settings
      */
     public static function encodeMsg(string $str): string
     {
-        return Text::toUTF8(stripslashes(trim($str)));
+        // Strings are already unescaped by extractPhpMsgs()
+        return Text::toUTF8(trim($str));
+    }
+
+    /**
+     * Unescape a PHP quoted string as PHP does.
+     *
+     * @param   string  $str    The string with its quotes
+     *
+     * @return  string  The string without quotes nor escapes
+     */
+    public static function unquotePhpString(string $str): string
+    {
+        $quote = substr($str, 0, 1);
+        $str   = substr($str, 1, -1);
+
+        // Single quotes only know \' and \\, double quotes know \n, \t, \", \\, \$ and others
+        return $quote === "'" ?
+            str_replace(['\\\\', "\\'"], ['\\', "'"], $str) :
+            stripcslashes(str_replace('\\$', '$', $str));
     }
 
     /**
@@ -179,10 +198,10 @@ class Translater extends Settings
     public static function poString(string $string, bool $reverse = false): string
     {
         if ($reverse) {
-            // Dotclear po parser does not read "\r": keep only "\n" line breaks
+            // Dotclear po parser only reads \n, \" and \\ (L10n::cleanPoString()): keep only "\n" line breaks, tabs as they are
             $string = self::cleanLineBreaks($string);
-            $smap   = ['"', "\n", "\t"];
-            $rmap   = ['\\"', '\\n"' . "\n" . '"', '\\t'];
+            $smap   = ['\\', '"', "\n"];
+            $rmap   = ['\\\\', '\\"', '\\n"' . "\n" . '"'];
 
             return trim((string) str_replace($smap, $rmap, $string));
         }
@@ -311,12 +330,12 @@ class Translater extends Settings
             $part = '(' . $part;
             // find pairs of parenthesis
             preg_match_all("/\((?:[^\)\(]+|(?R))*+\)/s", $part, $subparts);
-            // find quoted strings (single or double)
-            preg_match_all("/\'(?:[^\']+)\'|\"(?:[^\"]+)\"/s", $subparts[0][0], $strings);
+            // find quoted strings (single or double), with escaped quotes inside
+            preg_match_all('/\'(?:[^\'\\\\]|\\\\.)+\'|"(?:[^"\\\\]|\\\\.)+"/s', $subparts[0][0] ?? '', $strings);
             // strings exist
             if (!empty($strings[0])) {
-                // remove quotes
-                $strings[0] = array_map(function ($v) { return substr($v, 1, -1);}, $strings[0]);
+                // remove quotes and escapes
+                $strings[0] = array_map(self::unquotePhpString(...), $strings[0]);
                 // filter duplicate strings (only check first string for plurals form)
                 if (!in_array($strings[0][0], $duplicate)) {
                     // fill final array
@@ -359,6 +378,8 @@ class Translater extends Settings
         // walk through parts
         $p = 0;
         foreach ($parts[1] as $part) {
+            // Dotclear replaces line breaks and spaces by a single space (Tpl::l10n())
+            $part = trim((string) preg_replace('/\s+/', ' ', $part));
             // strings exist
             if (!empty($part)) {
                 // filter duplicate strings

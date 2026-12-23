@@ -1,3 +1,7 @@
+translater 2026.12.23
+===========================================================
+* [change] Warn that backups kept in the folder of a module are deleted when this module is updated (#5)
+
 translater 2026.11.29
 ===========================================================
 * [fix] Keep strings written on several lines as one translated string (#1)

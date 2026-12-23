@@ -30,6 +30,7 @@ L10n::$locales['Make backups when changes are made'] = 'Faire une sauvegarde qua
 L10n::$locales['Limit backups per module to:'] = 'Limiter les sauvegardes par module à :';
 L10n::$locales['Set to 0 for no limit.'] = 'Mettre à 0 pour aucune limite.';
 L10n::$locales['Store backups in:'] = 'Enregistrer les sauvegardes dans :';
+L10n::$locales['Backups kept in the folder of a module are deleted when this module is updated, choose another folder to keep them.'] = 'Les sauvegardes rangées dans le dossier d\'un module sont effacées quand ce module est mis à jour : choisissez un autre dossier pour les conserver.';
 L10n::$locales['Behaviors'] = 'Comportements';
 L10n::$locales['Default start menu:'] = 'Menu de départ par défaut :';
 L10n::$locales['Enable menu on plugins page'] = 'Activer le menu sur la page des plugins';

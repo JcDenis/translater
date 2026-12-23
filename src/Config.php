@@ -152,6 +152,7 @@ class Config
                     (new Label(__('Store backups in:')))->for('backup_folder'),
                     (new Select('backup_folder'))->default($s->backup_folder)->items(My::backupFoldersCombo()),
                 ]),
+                (new Note())->text(__('Backups kept in the folder of a module are deleted when this module is updated, choose another folder to keep them.'))->class('form-note'),
             ]),
             (new Fieldset())->class('fieldset')->legend((new Legend(__('Behaviors'))))->fields([
                 // start_page

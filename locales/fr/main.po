@@ -86,6 +86,10 @@ msgstr "Mettre à 0 pour aucune limite."
 msgid "Store backups in:"
 msgstr "Enregistrer les sauvegardes dans :"
 
+#: src/Config.php:159
+msgid "Backups kept in the folder of a module are deleted when this module is updated, choose another folder to keep them."
+msgstr "Les sauvegardes rangées dans le dossier d'un module sont effacées quand ce module est mis à jour : choisissez un autre dossier pour les conserver."
+
 #: src/Config.php:160
 msgid "Behaviors"
 msgstr "Comportements"

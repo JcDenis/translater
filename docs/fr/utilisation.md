@@ -166,7 +166,7 @@ Ils sont accessibles par le lien **Configurer le plugin** du plugin, ou depuis l
 
 * *Faire une sauvegarde quand des changements sont effectués* ;
 * *Limiter les sauvegardes par module à* : 0 pour aucune limite ;
-* *Enregistrer les sauvegardes dans* : le dossier `locales` de chaque module, la racine du dossier des plugins, celle du dossier public, le dossier cache de Dotclear, ou le dossier `locales` de Translater. Le dossier choisi doit être accessible en écriture.
+* *Enregistrer les sauvegardes dans* : le dossier `locales` de chaque module, la racine du dossier des plugins, celle du dossier public, le dossier cache de Dotclear, ou le dossier `locales` de Translater. Le dossier choisi doit être accessible en écriture. **Attention** : quand Dotclear met un module à jour, il remplace tout son dossier. Avec le réglage par défaut (le dossier `locales` de chaque module), les sauvegardes sont donc effacées en même temps que les traductions ; de même pour le dossier `locales` de Translater quand Translater est mis à jour. Pour les conserver, choisissez un des autres dossiers.
 
 **Comportements**
 
